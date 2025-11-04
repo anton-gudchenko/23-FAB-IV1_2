@@ -46,96 +46,85 @@
             switch (State)
             {
                 case State.Start:
-                    switch (input)
+                    if (input == Input.Point1Success)
                     {
-                        case Input.Point1Fail:
-                            State = State.Failed;
-                            return Output.Fail;
-                        case Input.Point1Success:
-                            State = State.Point1;
-                            return Output.Success;
-                        default:
-                            State = State.Failed;
-                            return Output.Fail;
+                        State = State.Point1;
+                        return Output.Success;
+                    }
+                    else
+                    {
+                        State = State.Failed;
+                        return Output.Fail;
                     }
                 case State.Point1:
-                    switch (input)
+                    if (input == Input.Point2Success)
                     {
-                        case Input.Point2Fail:
-                            State = State.Failed;
-                            return Output.Fail;
-                        case Input.Point2Success:
-                            State = State.Point2;
-                            return Output.Success;
-                        default:
-                            State = State.Failed;
-                            return Output.Fail;
+                        State = State.Point2;
+                        return Output.Success;
+                    }
+                    else
+                    {
+                        State = State.Failed;
+                        return Output.Fail;
                     }
                 case State.Point2:
-                    switch (input)
+                    if (input == Input.Point3Success)
                     {
-                        case Input.Point3Fail:
-                            State = State.Failed;
-                            return Output.Fail;
-                        case Input.Point3Success:
-                            State = State.Point3;
-                            return Output.Success;
-                        default:
-                            State = State.Failed;
-                            return Output.Fail;
+                        State = State.Point3;
+                        return Output.Success;
+                    }
+                    else
+                    {
+                        State = State.Failed;
+                        return Output.Fail;
                     }
                 case State.Point3:
-                    switch (input)
+                    if (input == Input.Point4Success)
                     {
-                        case Input.Point4Fail:
-                            State = State.Failed;
-                            return Output.Fail;
-                        case Input.Point4Success:
-                            State = State.Point4;
-                            return Output.Success;
-                        default:
-                            State = State.Failed;
-                            return Output.Fail;
+                        State = State.Point4;
+                        return Output.Success;
+                    }
+                    else
+                    {
+                        State = State.Failed;
+                        return Output.Fail;
                     }
                 case State.Point4:
-                    switch (input)
+                    if (input == Input.Point5Success)
                     {
-                        case Input.Point5Fail:
-                            State = State.Failed;
-                            return Output.Fail;
-                        case Input.Point5Success:
-                            State = State.Point5;
-                            return Output.Success;
-                        default:
-                            State = State.Failed;
-                            return Output.Fail;
+                        State = State.Point5;
+                        return Output.Success;
+                    }
+                    else
+                    {
+                        State = State.Failed;
+                        return Output.Fail;
                     }
                 case State.Point5:
-                    switch (input)
+                    if (input == Input.Point6Success)
                     {
-                        case Input.Point6Fail:
-                            State = State.Failed;
-                            return Output.Fail;
-                        case Input.Point6Success:
-                            State = State.Point6;
-                            return Output.Success;
-                        default:
-                            State = State.Failed;
-                            return Output.Fail;
+                        State = State.Point6;
+                        return Output.Success;
+                    }
+                    else
+                    {
+                        State = State.Failed;
+                        return Output.Fail;
                     }
                 case State.Point6:
-                    switch (input)
+                    if (input == Input.Point7Success)
                     {
-                        case Input.Point7Fail:
-                            State = State.Failed;
-                            return Output.Fail;
-                        case Input.Point7Success:
-                            State = State.Finish;
-                            return Output.Success;
-                        default:
-                            State = State.Failed;
-                            return Output.Fail;
+                        State = State.Finish;
+                        return Output.Success;
                     }
+                    else
+                    {
+                        State = State.Failed;
+                        return Output.Fail;
+                    }
+                case State.Finish:
+                    State = State.Start;
+                    return Output.Success;
                 default:
                     return Output.Fail;
             }
@@ -164,9 +153,9 @@
                 sst.Handle(skiInput);
             }
             if (sst.State == State.Finish)
-                Console.WriteLine("Поздравляем! Вы успешно прошли трассу.");
+                Console.WriteLine("Вы успешно сдали нормативы.");
             else
-                Console.WriteLine("Вы не прошли трассу.");
+                Console.WriteLine("Вы не сдали нормативы.");
         }
     }
 }
